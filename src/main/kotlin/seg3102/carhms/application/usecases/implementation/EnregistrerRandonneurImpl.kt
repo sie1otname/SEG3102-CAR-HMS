@@ -18,6 +18,21 @@ class EnregistrerRandonneurImpl(
     private val horloge: Clock
 ) : EnregistrerRandonneur {
 
-    override fun registerHiker(req: RegisterHikerDto): Boolean =
-        TODO("Réalisation du cas d'utilisation non implémentée")
+    override fun registerHiker(req: RegisterHikerDto): Boolean = try {
+        val maintenant = LocalDateTime.now(horloge)
+        exiger(!authentification.compteExiste(req.email)) { "Un compte existe déjà pour ${req.email}" }
+        exiger(req.motDePasse.length >= 8) { "Le mot de passe doit contenir au moins 8 caractères" }
+        val niveau = enumOuNull<NiveauHabilete>(req.niv) ?: throw seg3102.carhms.domain.commun.ViolationRegleMetier("Niveau inconnu")
+        randonneurs.enregistrerRandonneur(
+            DemandeEnregistrement(
+                req.code, req.email, req.nom, req.tel, req.adr, req.nais, req.urgNom, req.urgTel,
+                niveau, req.accord, req.tuteur
+            ), maintenant
+        )
+        authentification.creerCompte(req.email, req.motDePasse, Role.RANDONNEUR, maintenant)
+        true
+    } catch (e: ExceptionDomaine) {
+        false
+    }
 }
+

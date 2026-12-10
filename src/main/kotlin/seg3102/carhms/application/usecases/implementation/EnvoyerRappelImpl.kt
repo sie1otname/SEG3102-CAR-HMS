@@ -24,6 +24,32 @@ class EnvoyerRappelImpl(
     private val horloge: Clock
 ) : EnvoyerRappel {
 
-    override fun sendHikeReminder(req: SendHikeReminderDto): Boolean =
-        TODO("Réalisation du cas d'utilisation non implémentée")
+    override fun sendHikeReminder(req: SendHikeReminderDto): Boolean {
+        val maintenant = LocalDateTime.now(horloge)
+        val randonnee = try {
+            randonnees.obtenirPourRappel(req.hikeId, maintenant.toLocalDate())
+        } catch (e: ExceptionDomaine) {
+            return false
+        }
+        val sentier = sentiers.trouverSentier(randonnee.sentierId)
+        val avertissement = sentier?.let {
+            try {
+                val p = serviceMeteo.previsions(it.pointDepart.latitude, it.pointDepart.longitude, randonnee.debut.toLocalDate())
+                if (p.pluie || p.neige) p.description else null
+            } catch (e: Exception) {
+                null // prévisions indisponibles : rappel envoyé sans avertissement
+            }
+        }
+        val contenu = ContenuMessage(
+            randonnee.titre, randonnee.debut, sentier?.nom ?: randonnee.sentierId,
+            pointDepart = sentier?.let { "${it.pointDepart.latitude}, ${it.pointDepart.longitude}" },
+            avertissementMeteo = avertissement
+        )
+        inscriptions.randonneursConfirmes(randonnee.id).forEach { id ->
+            randonneurs.trouverParId(id)?.let { r ->
+                notificateur.notifier(r.courriel.valeur, TypeNotification.RAPPEL, contenu, maintenant)
+            }
+        }
+        return true
+    }
 }

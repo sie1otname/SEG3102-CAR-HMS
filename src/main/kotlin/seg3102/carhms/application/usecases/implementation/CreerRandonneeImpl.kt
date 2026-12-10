@@ -17,6 +17,16 @@ class CreerRandonneeImpl(
     private val horloge: Clock
 ) : CreerRandonnee {
 
-    override fun createHike(req: CreateHikeDto): Boolean =
-        TODO("Réalisation du cas d'utilisation non implémentée")
+    override fun createHike(req: CreateHikeDto): Boolean = try {
+        val maintenant = LocalDateTime.now(horloge)
+        val sentier = sentiers.verifierPlanifiable(req.trailId, req.date.toLocalDate())
+        val organisateurId = randonneurs.verifierPeutDiriger(req.org, sentier.difficulte, req.date.toLocalDate())
+        randonnees.creerRandonnee(
+            req.titre, req.desc, sentier.id, organisateurId, req.org, req.date,
+            Duration.ofMinutes(req.duree.toLong()), req.limite, req.capacite, sentier.difficulte, maintenant
+        )
+        true
+    } catch (e: ExceptionDomaine) {
+        false
+    }
 }

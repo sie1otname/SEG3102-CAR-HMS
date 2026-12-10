@@ -13,6 +13,10 @@ class FermerRandonneeImpl(
     private val horloge: Clock
 ) : FermerRandonnee {
 
-    override fun closeHike(req: CloseHikeDto): Boolean =
-        TODO("Réalisation du cas d'utilisation non implémentée")
+    override fun closeHike(req: CloseHikeDto): Boolean = try {
+        randonnees.fermer(req.hikeId, LocalDateTime.now(horloge))
+        true
+    } catch (e: ExceptionDomaine) {
+        false
+    }
 }

@@ -23,6 +23,26 @@ class ParcourirRandonneesImpl(
     private val politiqueNiveau: PolitiqueNiveau = PolitiqueNiveau()
 ) : ParcourirRandonnees {
 
-    override fun browseHikes(req: BrowseHikesDto): List<HikeSummaryDto> =
-        TODO("Réalisation du cas d'utilisation non implémentée")
+    override fun browseHikes(req: BrowseHikesDto): List<HikeSummaryDto> {
+        val maintenant = LocalDateTime.now(horloge)
+        val critere = CritereRecherche(
+            sentierIds = req.nom?.takeIf { it.isNotBlank() }?.let { sentiers.idsParNom(it) },
+            date = req.date,
+            difficulte = req.diff?.let { d -> enumOuNull<Difficulte>(d) ?: return emptyList() }
+        )
+        val connecte = req.courriel?.let { randonneurs.trouverParCourriel(it) }
+        return randonnees.rechercherOuvertes(critere, maintenant).map { r ->
+            HikeSummaryDto(
+                hikeId = r.id,
+                titre = r.titre,
+                sentier = sentiers.trouverSentier(r.sentierId)?.nom ?: r.sentierId,
+                difficulte = r.difficulte.name,
+                debut = r.debut,
+                organisateur = randonneurs.trouverParId(r.organisateurId)?.nom ?: r.organisateurId,
+                placesRestantes = r.capacite - inscriptions.nombreConfirmees(r.id),
+                statut = r.statut.name,
+                compatibleAvecMonNiveau = connecte?.let { politiqueNiveau.estAdmissible(it.niveau, r.difficulte) }
+            )
+        }
+    }
 }

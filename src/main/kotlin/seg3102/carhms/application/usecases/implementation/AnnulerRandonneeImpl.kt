@@ -25,6 +25,26 @@ class AnnulerRandonneeImpl(
     private val horloge: Clock
 ) : AnnulerRandonnee {
 
-    override fun cancelHike(req: CancelHikeDto): Boolean =
-        TODO("Réalisation du cas d'utilisation non implémentée")
+    override fun cancelHike(req: CancelHikeDto): Boolean {
+        val maintenant = LocalDateTime.now(horloge)
+        val (randonnee, touches) = try {
+            val randonnee = randonnees.trouver(req.hikeId) ?: throw ElementIntrouvable("Randonnée ${req.hikeId} introuvable")
+            val estOrganisateur = randonneurs.trouverParCourriel(req.acteur)?.id == randonnee.organisateurId
+            exiger(estOrganisateur || authentification.estAdministrateur(req.acteur)) {
+                "Seul l'organisateur ou un administrateur peut annuler la randonnée"
+            }
+            randonnees.annuler(randonnee.id, req.motif, req.acteur, maintenant)
+            randonnee to inscriptions.annulerToutes(randonnee.id, maintenant)
+        } catch (e: ExceptionDomaine) {
+            return false
+        }
+        val sentier = sentiers.trouverSentier(randonnee.sentierId)
+        val contenu = ContenuMessage(randonnee.titre, randonnee.debut, sentier?.nom ?: randonnee.sentierId, motif = req.motif)
+        touches.forEach { id ->
+            randonneurs.trouverParId(id)?.let { r ->
+                notificateur.notifier(r.courriel.valeur, TypeNotification.ANNULATION_RANDONNEE, contenu, maintenant)
+            }
+        }
+        return true
+    }
 }

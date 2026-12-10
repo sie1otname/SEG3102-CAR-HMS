@@ -23,6 +23,30 @@ class AnnulerInscriptionImpl(
     private val horloge: Clock
 ) : AnnulerInscription {
 
-    override fun cancelSignUp(req: CancelSignUpDto): Boolean =
-        TODO("Réalisation du cas d'utilisation non implémentée")
+    override fun cancelSignUp(req: CancelSignUpDto): Boolean {
+        val maintenant = LocalDateTime.now(horloge)
+        val (resultat, randonnee) = try {
+            val randonneur = randonneurs.trouverParCourriel(req.email)
+            val inscription = inscriptions.trouver(req.insId)
+            exiger(randonneur != null && inscription != null) { "Randonneur ou inscription introuvable" }
+            val randonnee = randonnees.verifierOuverteAuxInscriptions(inscription!!.randonneeId, maintenant)
+            val res = inscriptions.annulerInscription(req.insId, randonneur!!.id, maintenant)
+            if (res.placeLiberee && res.randonneurPromuId == null && randonnee.statut == StatutRandonnee.COMPLETE) {
+                randonnees.rouvrir(randonnee.id, req.email, maintenant)
+            }
+            res to randonnee
+        } catch (e: ExceptionDomaine) {
+            return false
+        }
+        resultat.randonneurPromuId?.let { promuId ->
+            randonneurs.trouverParId(promuId)?.let { promu ->
+                val sentier = sentiers.trouverSentier(randonnee.sentierId)
+                notificateur.notifier(
+                    promu.courriel.valeur, TypeNotification.PROMOTION,
+                    ContenuMessage(randonnee.titre, randonnee.debut, sentier?.nom ?: randonnee.sentierId), maintenant
+                )
+            }
+        }
+        return true
+    }
 }
