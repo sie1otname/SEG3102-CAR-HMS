@@ -12,7 +12,7 @@
 | **Cours** | SEG 3502 — Architecture et conception logicielle, automne 2026 |
 | **Professeur** | Kalonji Kalala |
 | **Livrable** | 2 — Domaine |
-| **Date** | 9 décembre 2026 |
+| **Date** | 5 décembre 2026 |
 | **Membre** | Sie Samuel Traore — n° d'étudiant 300445506 — GitHub : [`sie1otname`](https://github.com/sie1otname) |
 | **Dépôt / branche** | [`sie1otname/SEG3102-CAR-HMS`](https://github.com/sie1otname/SEG3102-CAR-HMS/tree/domain), branche `domain` |
 
