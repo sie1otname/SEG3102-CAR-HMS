@@ -4,4 +4,4 @@ Type : Générique
 
 Identification et permissions; fonctions usuelles d’applications sécurisées.
 
-Structure initiale du sous-domaine : les objets métier seront détaillés dans les prochains livrables.
+Modèle du domaine détaillé au livrable 2 : voir la section 4 de [docs/Livrable2.md](../../../../../../../docs/Livrable2.md).
