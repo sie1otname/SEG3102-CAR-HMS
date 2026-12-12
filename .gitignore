@@ -5,3 +5,7 @@ build/
 .kotlin/
 .DS_Store
 out/
+
+# Outils locaux
+.claude/
+frontend/.angular/

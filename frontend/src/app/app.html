@@ -1,0 +1,37 @@
+<header class="barre">
+  <a class="marque" routerLink="/randonnees"><span class="logo" aria-hidden="true">▲</span> Cairn<span class="discret"> · randonnée</span></a>
+  <nav>
+    <a routerLink="/randonnees" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Randonnées</a>
+    @if (session.utilisateur(); as u) {
+      @if (u.randonneur) {
+        <a routerLink="/mes-inscriptions" routerLinkActive="actif">Mes inscriptions</a>
+      }
+      @if (u.organisateur || u.administrateur) {
+        <a routerLink="/gestion" routerLinkActive="actif">{{ u.administrateur ? 'Gestion' : 'Mes randonnées' }}</a>
+      }
+      @if (u.organisateur) { <a routerLink="/organiser" routerLinkActive="actif">Créer</a> }
+      @if (u.administrateur) {
+        <a routerLink="/admin/randonneurs" routerLinkActive="actif">Randonneurs</a>
+        <a routerLink="/admin/rapport" routerLinkActive="actif">Rapport</a>
+        <a routerLink="/admin/taches" routerLinkActive="actif">Tâches</a>
+      }
+    }
+  </nav>
+  <div class="compte">
+    @if (session.utilisateur(); as u) {
+      @if (u.randonneur) { <a routerLink="/profil" class="nom">{{ u.nom }}</a> } @else { <span class="nom">{{ u.nom }}</span> }
+      <span class="pastille role">{{ u.administrateur ? 'Administrateur' : u.organisateur ? 'Organisateur' : 'Randonneur' }}</span>
+      <button class="petit" (click)="session.deconnexion()">Se déconnecter</button>
+    } @else {
+      <a routerLink="/adhesion">Adhérer</a>
+      <a class="bouton principal petit" routerLink="/connexion">Se connecter</a>
+    }
+  </div>
+</header>
+@if (session.message(); as m) {
+  <div class="message" [class.erreur]="m.erreur" role="status">{{ m.texte }}</div>
+}
+<main>
+  <router-outlet />
+</main>
+<footer>Club de randonnée Cairn · CAR-HMS · Données des sentiers : Commission de la capitale nationale</footer>
