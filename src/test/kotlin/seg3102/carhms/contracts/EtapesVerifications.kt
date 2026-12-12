@@ -95,6 +95,15 @@ class EtapesVerifications(private val ctx: Contexte) {
         l["duree"]?.let { assertEquals(it.toLong(), r.duree.toMinutes()) }
     }
 
+    @Alors("le point de rencontre de la randonnée {string} est {string}")
+    fun pointRencontre(cle: String, point: String) {
+        val r = ctx.randonneeParIdOuTitre(cle)
+        assertNotNull(r, "Randonnée $cle introuvable")
+        val (lat, lon) = point.split(",").map { it.trim().toDouble() }
+        assertEquals(lat, r.pointRencontre?.latitude)
+        assertEquals(lon, r.pointRencontre?.longitude)
+    }
+
     @Alors("l'historique de la randonnée {string} indique {string} par {string}")
     fun historique(cle: String, statut: String, acteur: String) {
         val r = ctx.randonneeParIdOuTitre(cle)

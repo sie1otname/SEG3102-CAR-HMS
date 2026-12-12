@@ -8,6 +8,7 @@ import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.transaction.interceptor.MatchAlwaysTransactionAttributeSource
 import org.springframework.transaction.interceptor.TransactionInterceptor
 import seg3102.carhms.application.services.ServiceCourriel
+import seg3102.carhms.application.services.ServiceDonneesCcn
 import seg3102.carhms.application.services.ServiceMeteo
 import seg3102.carhms.application.usecases.*
 import seg3102.carhms.application.usecases.implementation.*
@@ -122,6 +123,10 @@ class ConfigurationApplication(private val transactions: PlatformTransactionMana
     fun genererRapportUtilisation(r: RandonneesFacade, s: SentiersFacade, i: InscriptionsFacade, rp: RapportsFacade,
                                   a: AuthentificationFacade): GenererRapportUtilisation =
         transactionnel(GenererRapportUtilisationImpl(r, s, i, rp, a), GenererRapportUtilisation::class.java)
+
+    @Bean
+    fun consulterTraceSentier(ccn: ServiceDonneesCcn): ConsulterTraceSentier =
+        transactionnel(ConsulterTraceSentierImpl(ccn), ConsulterTraceSentier::class.java)
 
     @Bean
     fun consulterEcheances(r: RandonneesFacade, h: Clock): ConsulterEcheances =

@@ -3,8 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
   DetailRandonnee, MonInscription, Profil, RandonneeGeree, Rapport, ReponseCommande, ResultatTache, ResumeRandonnee,
-  Sentier, Utilisateur
-} from './modeles';
+  Sentier, Utilisateur, Trace } from './modeles';
 
 /** Client de l'API web du CAR-HMS (même origine : le cookie de session et le jeton CSRF sont gérés par Angular). */
 @Injectable({ providedIn: 'root' })
@@ -39,6 +38,7 @@ export class ApiService {
   monProfil() { return this.http.get<Profil>('/api/randonneurs/moi'); }
   modifierProfil(m: object) { return this.http.put<ReponseCommande>('/api/randonneurs/moi', m); }
   sentiers(nom?: string) { return this.http.get<Sentier[]>('/api/sentiers', { params: nom ? { nom } : {} }); }
+  trace(sentierId: string) { return this.http.get<Trace>(`/api/sentiers/${encodeURIComponent(sentierId)}/trace`); }
 
   // Administration
   randonneurs() { return this.http.get<Profil[]>('/api/admin/randonneurs'); }

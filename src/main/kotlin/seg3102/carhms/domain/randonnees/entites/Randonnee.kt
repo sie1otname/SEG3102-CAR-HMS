@@ -6,6 +6,7 @@ import seg3102.carhms.domain.commun.RacineAgregat
 import seg3102.carhms.domain.commun.exiger
 import seg3102.carhms.domain.randonnees.evenements.*
 import seg3102.carhms.domain.randonnees.objetsvaleurs.ChangementStatut
+import seg3102.carhms.domain.randonnees.objetsvaleurs.PointRencontre
 import seg3102.carhms.domain.randonnees.objetsvaleurs.StatutRandonnee
 import seg3102.carhms.domain.randonnees.objetsvaleurs.StatutRandonnee.*
 import java.time.Duration
@@ -28,7 +29,9 @@ class Randonnee(
     val difficulte: Difficulte,
     statut: StatutRandonnee = OUVERTE,
     historique: List<ChangementStatut> = emptyList(),
-    motifAnnulation: String? = null
+    motifAnnulation: String? = null,
+    /** Point de rencontre (bonus du livrable 3); null pour une randonnée créée avant cette fonctionnalité. */
+    val pointRencontre: PointRencontre? = null
 ) : RacineAgregat() {
 
     var statut: StatutRandonnee = statut; private set
@@ -94,11 +97,12 @@ class Randonnee(
         fun creer(
             id: String, titre: String, description: String, sentierId: String, organisateurId: String,
             debut: LocalDateTime, duree: Duration, dateLimite: LocalDateTime, capacite: Int,
-            difficulte: Difficulte, creePar: String, maintenant: LocalDateTime
+            difficulte: Difficulte, creePar: String, maintenant: LocalDateTime,
+            pointRencontre: PointRencontre? = null
         ): Randonnee {
             val r = Randonnee(
                 id, titre, description, sentierId, organisateurId, debut, duree, dateLimite, capacite, difficulte,
-                OUVERTE, listOf(ChangementStatut(OUVERTE, maintenant, creePar))
+                OUVERTE, listOf(ChangementStatut(OUVERTE, maintenant, creePar)), pointRencontre = pointRencontre
             )
             r.enregistrer(RandonneeCreee(id, sentierId, organisateurId, maintenant))
             return r

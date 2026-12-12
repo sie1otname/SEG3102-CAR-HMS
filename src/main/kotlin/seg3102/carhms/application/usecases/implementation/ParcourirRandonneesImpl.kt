@@ -32,16 +32,20 @@ class ParcourirRandonneesImpl(
         )
         val connecte = req.courriel?.let { randonneurs.trouverParCourriel(it) }
         return randonnees.rechercherOuvertes(critere, maintenant).map { r ->
+            val sentier = sentiers.trouverSentier(r.sentierId)
             HikeSummaryDto(
                 hikeId = r.id,
                 titre = r.titre,
-                sentier = sentiers.trouverSentier(r.sentierId)?.nom ?: r.sentierId,
+                sentier = sentier?.nom ?: r.sentierId,
                 difficulte = r.difficulte.name,
                 debut = r.debut,
                 organisateur = randonneurs.trouverParId(r.organisateurId)?.nom ?: r.organisateurId,
                 placesRestantes = r.capacite - inscriptions.nombreConfirmees(r.id),
                 statut = r.statut.name,
-                compatibleAvecMonNiveau = connecte?.let { politiqueNiveau.estAdmissible(it.niveau, r.difficulte) }
+                compatibleAvecMonNiveau = connecte?.let { politiqueNiveau.estAdmissible(it.niveau, r.difficulte) },
+                sentierId = r.sentierId,
+                rencontreLatitude = r.pointRencontre?.latitude ?: sentier?.pointDepart?.latitude,
+                rencontreLongitude = r.pointRencontre?.longitude ?: sentier?.pointDepart?.longitude
             )
         }
     }

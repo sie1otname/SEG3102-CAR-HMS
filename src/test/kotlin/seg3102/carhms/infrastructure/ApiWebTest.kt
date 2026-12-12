@@ -50,6 +50,14 @@ class ApiWebTest {
     }
 
     @Test
+    fun `le trace d'un sentier et le point de rencontre sont publics (bonus carte)`() {
+        mvc.perform(get("/api/sentiers/CCN-WOLF/trace")).andExpect(status().isOk)
+            .andExpect(jsonPath("$.lignes[0][0]", hasSize<Any>(2)))
+        mvc.perform(get("/api/sentiers/INCONNU/trace")).andExpect(status().isNotFound)
+        mvc.perform(get("/api/randonnees")).andExpect(jsonPath("$[0].rencontreLatitude").isNumber)
+    }
+
+    @Test
     fun `connexion refusee avec un mauvais mot de passe`() {
         mvc.perform(post("/api/auth/connexion").with(csrf()).contentType(MediaType.APPLICATION_JSON)
             .content("""{"courriel":"alex.roy@cairn.ca","motDePasse":"mauvais"}""")).andExpect(status().isUnauthorized)

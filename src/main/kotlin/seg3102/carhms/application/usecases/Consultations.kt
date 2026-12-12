@@ -51,3 +51,8 @@ interface ConsulterEcheances {
     fun dueForClosing(): List<String>
     fun dueForReminder(): List<String>
 }
+
+/** Bonus du livrable 3 : tracé d'un sentier à afficher sur la carte. */
+interface ConsulterTraceSentier {
+    fun trailTrace(sentierId: String): TrailTraceDto?
+}

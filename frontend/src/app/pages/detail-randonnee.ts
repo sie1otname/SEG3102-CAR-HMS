@@ -1,7 +1,8 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { CarteComposant } from '../carte/carte';
 import { ApiService, messageErreur } from '../core/api.service';
 import { DureePipe, LibellePipe } from '../core/libelle.pipe';
 import { DetailRandonnee } from '../core/modeles';
@@ -10,7 +11,7 @@ import { SessionService } from '../core/session.service';
 /** Détail d'une randonnée : cas S'inscrire, Annuler une inscription et Annuler une randonnée. */
 @Component({
   selector: 'app-detail-randonnee',
-  imports: [FormsModule, RouterLink, DatePipe, LibellePipe, DureePipe],
+  imports: [FormsModule, RouterLink, DatePipe, LibellePipe, DureePipe, CarteComposant],
   template: `
     <a routerLink="/randonnees" class="retour">← Toutes les randonnées</a>
     @if (r(); as r) {
@@ -42,8 +43,9 @@ import { SessionService } from '../core/session.service';
                 <dt>Surface</dt><dd>{{ s.surface }}</dd>
                 <dt>Usages</dt><dd>{{ s.type }}</dd>
                 <dt>Stationnement</dt><dd>{{ s.stationnement ? 'Oui' : 'Non' }}</dd>
-                <dt>Point de départ</dt><dd>{{ s.departLatitude }}, {{ s.departLongitude }}</dd>
+                <dt>Point de rencontre</dt><dd>{{ r.rencontreLatitude }}, {{ r.rencontreLongitude }}</dd>
               </dl>
+              <app-carte [trace]="trace()" [point]="rencontre()" [hauteur]="300" />
               <p class="discret">Données du sentier : Commission de la capitale nationale (CCN).</p>
             </div>
           }
@@ -100,12 +102,24 @@ export class DetailRandonneePage {
   readonly r = signal<DetailRandonnee | null>(null);
   readonly introuvable = signal(false);
   readonly occupe = signal(false);
+  /** Bonus : tracé du sentier publié par la CCN. */
+  readonly trace = signal<number[][][] | null>(null);
+  readonly rencontre = computed(() => {
+    const r = this.r();
+    return r?.rencontreLatitude != null ? { latitude: r.rencontreLatitude, longitude: r.rencontreLongitude! } : null;
+  });
   motif = '';
 
   ngOnInit() { this.charger(); }
 
   charger() {
-    this.api.detail(this.id()).subscribe({ next: d => this.r.set(d), error: () => this.introuvable.set(true) });
+    this.api.detail(this.id()).subscribe({
+      next: d => {
+        this.r.set(d);
+        if (d.sentier && !this.trace()) this.api.trace(d.sentier.id).subscribe({ next: t => this.trace.set(t.lignes), error: () => {} });
+      },
+      error: () => this.introuvable.set(true)
+    });
   }
 
   private executer(o: ReturnType<ApiService['inscrire']>) {

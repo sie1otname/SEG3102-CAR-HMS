@@ -21,7 +21,10 @@ data class NouvelleRandonnee(
     @field:NotNull val debut: LocalDateTime? = null,
     @field:Min(15) @field:Max(1440) val dureeMinutes: Int = 0,
     @field:NotNull val dateLimite: LocalDateTime? = null,
-    @field:Min(1) @field:Max(200) val capacite: Int = 0
+    @field:Min(1) @field:Max(200) val capacite: Int = 0,
+    /** Bonus : point de rencontre choisi sur la carte. */
+    val rencontreLatitude: Double? = null,
+    val rencontreLongitude: Double? = null
 )
 
 data class Annulation(@field:NotBlank @field:Size(max = 1000) val motif: String = "")
@@ -62,7 +65,7 @@ class RandonneesControleur(
     fun creer(@Valid @RequestBody r: NouvelleRandonnee, auth: Authentication) =
         commande("Randonnée créée", HttpStatus.CREATED) {
             creer.createHike(CreateHikeDto(auth.name, r.sentierId, r.titre.trim(), r.description.trim(), r.debut!!,
-                r.dureeMinutes, r.dateLimite!!, r.capacite))
+                r.dureeMinutes, r.dateLimite!!, r.capacite, r.rencontreLatitude, r.rencontreLongitude))
         }
 
     /** Cas S'inscrire à une randonnée. */

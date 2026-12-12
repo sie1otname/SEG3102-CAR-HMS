@@ -11,5 +11,8 @@ data class CreateHikeDto(
     val date: LocalDateTime,
     val duree: Int,
     val limite: LocalDateTime,
-    val capacite: Int
+    val capacite: Int,
+    /** Bonus du livrable 3 : point de rencontre choisi sur la carte (facultatif). */
+    val rencontreLat: Double? = null,
+    val rencontreLon: Double? = null
 )

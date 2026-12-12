@@ -1,5 +1,6 @@
 package seg3102.carhms.contracts.stubs
 
+import seg3102.carhms.domain.randonnees.objetsvaleurs.PointRencontre
 import seg3102.carhms.domain.authentification.entites.Utilisateur
 import seg3102.carhms.domain.authentification.fabriques.UtilisateurFactory
 import seg3102.carhms.domain.authentification.objetsvaleurs.Role
@@ -50,8 +51,8 @@ class RandonneeFactoryStub(private val ids: GenerateurIds) : RandonneeFactory {
     override fun creerRandonnee(
         titre: String, description: String, sentierId: String, organisateurId: String, debut: LocalDateTime,
         duree: Duration, dateLimite: LocalDateTime, capacite: Int, difficulte: Difficulte, creePar: String,
-        maintenant: LocalDateTime
-    ) = Randonnee.creer(ids.prochain("H"), titre, description, sentierId, organisateurId, debut, duree, dateLimite, capacite, difficulte, creePar, maintenant)
+        maintenant: LocalDateTime, pointRencontre: PointRencontre?
+    ) = Randonnee.creer(ids.prochain("H"), titre, description, sentierId, organisateurId, debut, duree, dateLimite, capacite, difficulte, creePar, maintenant, pointRencontre)
 }
 
 class InscriptionFactoryStub(private val ids: GenerateurIds) : InscriptionFactory {

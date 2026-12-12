@@ -16,6 +16,15 @@ class EtapesCommandes(private val ctx: Contexte) {
             )
         }
 
+    @Quand("{string} crée la randonnée {string} sur le sentier {string} le {string} pour {int} minutes, limite {string}, capacité {int}, point de rencontre {string}")
+    fun creerRandonneeAvecPoint(org: String, titre: String, sentier: String, date: String, duree: Int, limite: String, capacite: Int, point: String) =
+        ctx.executer {
+            val (lat, lon) = point.split(",").map { it.trim().toDouble() }
+            ctx.creerRandonnee.createHike(
+                CreateHikeDto(org, sentier, titre, "Description de $titre", dateHeure(date), duree, dateHeure(limite), capacite, lat, lon)
+            )
+        }
+
     @Quand("{string} s'inscrit à la randonnée {string}")
     fun inscrire(courriel: String, randonnee: String) =
         ctx.executer { ctx.inscrireRandonnee.signUpForHike(SignUpForHikeDto(randonnee, courriel)) }

@@ -7,6 +7,7 @@ export interface ReponseCommande { succes: boolean; message: string; }
 export interface ResumeRandonnee {
   hikeId: string; titre: string; sentier: string; difficulte: string; debut: string;
   organisateur: string; placesRestantes: number; statut: string; compatibleAvecMonNiveau: boolean | null;
+  sentierId: string | null; rencontreLatitude: number | null; rencontreLongitude: number | null;
 }
 export interface Sentier {
   id: string; nom: string; difficulte: string; saison: string; secteur: string; type: string; surface: string;
@@ -23,6 +24,7 @@ export interface DetailRandonnee {
   motifAnnulation: string | null; organisateur: string; historique: { statut: string; survenuLe: string; acteur: string }[];
   compatibleAvecMonNiveau: boolean | null; inscriptionsOuvertes: boolean; monInscription: MonInscription | null;
   peutGerer: boolean; participants: Participant[] | null;
+  rencontreLatitude: number | null; rencontreLongitude: number | null;
 }
 export interface RandonneeGeree {
   hikeId: string; titre: string; sentier: string; debut: string; dateLimite: string; statut: string;
@@ -43,3 +45,6 @@ export const STATUTS: Record<string, string> = {
   CONFIRMEE: 'Confirmée', EN_ATTENTE: "Liste d'attente", ACTIVE: 'Active', EXPIREE: 'Expirée', SUSPENDUE: 'Suspendue'
 };
 export const SAISONS: Record<string, string> = { ETE: 'Été (mai à octobre)', HIVER: 'Hiver (novembre à avril)', TOUTE_ANNEE: "Toute l'année" };
+
+/** Bonus : tracé d'un sentier (lignes de points [longitude, latitude]). */
+export interface Trace { sentierId: string; lignes: number[][][]; }

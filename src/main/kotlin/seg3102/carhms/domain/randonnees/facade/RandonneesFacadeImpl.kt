@@ -5,6 +5,7 @@ import seg3102.carhms.domain.randonnees.depots.RandonneeRepository
 import seg3102.carhms.domain.randonnees.entites.Randonnee
 import seg3102.carhms.domain.randonnees.fabriques.RandonneeFactory
 import seg3102.carhms.domain.randonnees.objetsvaleurs.CritereRecherche
+import seg3102.carhms.domain.randonnees.objetsvaleurs.PointRencontre
 import seg3102.carhms.domain.randonnees.objetsvaleurs.StatutRandonnee
 import seg3102.carhms.domain.randonnees.services.PolitiquePlanification
 import java.time.Duration
@@ -21,11 +22,19 @@ class RandonneesFacadeImpl(
     override fun creerRandonnee(
         titre: String, description: String, sentierId: String, organisateurId: String, creePar: String,
         debut: LocalDateTime, duree: Duration, dateLimite: LocalDateTime, capacite: Int,
-        difficulte: Difficulte, maintenant: LocalDateTime
+        difficulte: Difficulte, maintenant: LocalDateTime,
+        pointRencontre: PointRencontre?, departSentier: PointRencontre?
     ): String {
         politique.verifier(debut, dateLimite, maintenant)
+        val point = pointRencontre ?: departSentier
+        if (point != null && departSentier != null) {
+            exiger(point.distanceKm(departSentier) <= PointRencontre.DISTANCE_MAXIMALE_KM) {
+                "Le point de rencontre doit être à moins de ${PointRencontre.DISTANCE_MAXIMALE_KM.toInt()} km du départ du sentier"
+            }
+        }
         val randonnee = randonneeFactory.creerRandonnee(
-            titre, description, sentierId, organisateurId, debut, duree, dateLimite, capacite, difficulte, creePar, maintenant
+            titre, description, sentierId, organisateurId, debut, duree, dateLimite, capacite, difficulte, creePar, maintenant,
+            point
         )
         enregistrer(randonnee)
         return randonnee.id

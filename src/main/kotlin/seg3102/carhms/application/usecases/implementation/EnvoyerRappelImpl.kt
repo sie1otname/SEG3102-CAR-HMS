@@ -44,7 +44,9 @@ class EnvoyerRappelImpl(
         }
         val contenu = ContenuMessage(
             randonnee.titre, randonnee.debut, sentier?.nom ?: randonnee.sentierId,
-            pointDepart = sentier?.let { "${it.pointDepart.latitude}, ${it.pointDepart.longitude}" },
+            // Bonus : le point de rencontre choisi par l'organisateur remplace le départ du sentier
+            pointDepart = randonnee.pointRencontre?.let { "${it.latitude}, ${it.longitude}" }
+                ?: sentier?.let { "${it.pointDepart.latitude}, ${it.pointDepart.longitude}" },
             avertissementMeteo = avertissement
         )
         inscriptions.randonneursConfirmes(randonnee.id).forEach { id ->

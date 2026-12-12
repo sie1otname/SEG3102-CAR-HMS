@@ -4,6 +4,7 @@ import seg3102.carhms.application.dtos.queries.HikeDetailsQuery
 import seg3102.carhms.application.dtos.queries.HikerProfileQuery
 import seg3102.carhms.application.dtos.queries.TrailReportQuery
 import seg3102.carhms.application.dtos.resultats.*
+import seg3102.carhms.application.services.ServiceDonneesCcn
 import seg3102.carhms.application.usecases.*
 import seg3102.carhms.domain.authentification.facade.AuthentificationFacade
 import seg3102.carhms.domain.commun.ExceptionDomaine
@@ -81,9 +82,10 @@ class ConsulterRandonneeImpl(
         val actives = inscriptions.inscriptionsActives(r.id)
         val confirmees = actives.count { it.statut == StatutInscription.CONFIRMEE }
         val mienne = lecteur?.let { l -> actives.firstOrNull { it.randonneurId == l.id } }
+        val sentier = sentiers.trouverSentier(r.sentierId)
         return HikeDetailsDto(
             hikeId = r.id, titre = r.titre, description = r.description,
-            sentier = sentiers.trouverSentier(r.sentierId)?.versDto(), difficulte = r.difficulte.name,
+            sentier = sentier?.versDto(), difficulte = r.difficulte.name,
             debut = r.debut, dureeMinutes = r.duree.toMinutes(), dateLimite = r.dateLimite, capacite = r.capacite,
             placesRestantes = r.capacite - confirmees, enAttente = actives.size - confirmees,
             statut = r.statut.name, motifAnnulation = r.motifAnnulation,
@@ -98,7 +100,9 @@ class ConsulterRandonneeImpl(
                 val p = randonneurs.trouverParId(i.randonneurId)
                 ParticipantDto(p?.nom ?: i.randonneurId, p?.niveau?.name ?: "", i.statut.name, inscriptions.positionAttente(i),
                     p?.let { "${it.contactUrgence.nom} (${it.contactUrgence.telephone})" })
-            }
+            },
+            rencontreLatitude = r.pointRencontre?.latitude ?: sentier?.pointDepart?.latitude,
+            rencontreLongitude = r.pointRencontre?.longitude ?: sentier?.pointDepart?.longitude
         )
     }
 
@@ -191,4 +195,10 @@ class GenererRapportUtilisationImpl(
 class ConsulterEcheancesImpl(private val randonnees: RandonneesFacade, private val horloge: Clock) : ConsulterEcheances {
     override fun dueForClosing() = randonnees.aFermer(LocalDateTime.now(horloge))
     override fun dueForReminder() = randonnees.aRappeler(LocalDateTime.now(horloge).toLocalDate())
+}
+
+/** Bonus : tracé d'un sentier, obtenu du service de données de la CCN (application.services). */
+class ConsulterTraceSentierImpl(private val donneesCcn: ServiceDonneesCcn) : ConsulterTraceSentier {
+    override fun trailTrace(sentierId: String): TrailTraceDto? =
+        donneesCcn.traceDuSentier(sentierId)?.let { TrailTraceDto(sentierId, it) }
 }

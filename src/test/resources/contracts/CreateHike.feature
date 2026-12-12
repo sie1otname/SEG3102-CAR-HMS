@@ -61,3 +61,28 @@ Fonctionnalité: Créer une randonnée — contrat de la commande createHike(req
       | randonnée dans le passé                      | ava@cairn.ca | S-01    | 2026-11-28 09:00 | 120   | 2026-11-25 23:59 | 10       |
       | capacité nulle                               | ava@cairn.ca | S-01    | 2026-12-20 09:00 | 120   | 2026-12-15 23:59 | 0        |
       | durée nulle                                  | ava@cairn.ca | S-01    | 2026-12-20 09:00 | 0     | 2026-12-15 23:59 | 10       |
+
+  # Fonctionnalité bonus du livrable 3 : point de rencontre choisi sur la carte.
+  # Postcondition supplémentaire : le point de rencontre de la randonnée est celui choisi par l'organisateur ou,
+  # à défaut, le point de départ du sentier publié par la CCN. Précondition : il est à moins de 15 km de ce départ.
+
+  Scénario: Le point de rencontre choisi sur la carte est conservé
+    Quand "ava@cairn.ca" crée la randonnée "Rendez-vous P8" sur le sentier "S-01" le "2026-12-20 09:00" pour 180 minutes, limite "2026-12-15 23:59", capacité 12, point de rencontre "45.52,-75.88"
+    Alors la commande est acceptée
+    Et le point de rencontre de la randonnée "Rendez-vous P8" est "45.52,-75.88"
+
+  Scénario: Sans point choisi, le point de départ du sentier est retenu
+    Quand "ava@cairn.ca" crée la randonnée "Départ du sentier" sur le sentier "S-01" le "2026-12-20 09:00" pour 180 minutes, limite "2026-12-15 23:59", capacité 12
+    Alors la commande est acceptée
+    Et le point de rencontre de la randonnée "Départ du sentier" est "45.5,-75.9"
+
+  Plan du scénario: Point de rencontre refusé — <cas>
+    Quand "ava@cairn.ca" crée la randonnée "Refusée" sur le sentier "S-01" le "2026-12-20 09:00" pour 180 minutes, limite "2026-12-15 23:59", capacité 12, point de rencontre "<point>"
+    Alors la commande est refusée
+    Et aucune randonnée intitulée "Refusée" n'existe
+    Et aucun événement n'a été émis
+
+    Exemples:
+      | cas                                   | point        |
+      | à plus de 15 km du départ du sentier  | 46.5,-75.9   |
+      | coordonnées hors des limites          | 95.0,-75.9   |

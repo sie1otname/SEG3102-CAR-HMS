@@ -1,0 +1,54 @@
+# CAR-HMS : déploiement complet (livrable 3).
+#   docker compose up --build
+#   Interface : http://localhost:4200   API : http://localhost:8080/api   Courriels (Mailpit) : http://localhost:8025
+# Démonstration de l'indisponibilité du service météo :
+#   CARHMS_METEO_URL=http://meteo-invalide.local docker compose up --build
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: carhms
+      POSTGRES_USER: carhms
+      POSTGRES_PASSWORD: carhms
+    volumes:
+      - donnees-carhms:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carhms -d carhms"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"
+
+  backend:
+    build: .
+    environment:
+      CARHMS_DB_URL: jdbc:postgresql://postgres:5432/carhms
+      CARHMS_DB_USER: carhms
+      CARHMS_DB_PASSWORD: carhms
+      CARHMS_SMTP_HOTE: mailpit
+      CARHMS_SMTP_PORT: "1025"
+      CARHMS_METEO_URL: ${CARHMS_METEO_URL:-https://api.open-meteo.com}
+      CARHMS_DEMO: ${CARHMS_DEMO:-true}
+      CARHMS_PLANIFICATION: ${CARHMS_PLANIFICATION:-true}
+      TZ: America/Toronto
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  donnees-carhms:

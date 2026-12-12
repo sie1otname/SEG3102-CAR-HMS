@@ -1,7 +1,9 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { CarteComposant } from '../carte/carte';
+import { Marqueur } from '../carte/carte.service';
 import { ApiService, messageErreur } from '../core/api.service';
 import { LibellePipe } from '../core/libelle.pipe';
 import { DIFFICULTES, ResumeRandonnee } from '../core/modeles';
@@ -10,7 +12,7 @@ import { SessionService } from '../core/session.service';
 /** Cas Parcourir les randonnées (accessible sans connexion). */
 @Component({
   selector: 'app-parcourir',
-  imports: [FormsModule, RouterLink, DatePipe, LibellePipe],
+  imports: [FormsModule, RouterLink, DatePipe, LibellePipe, CarteComposant],
   template: `
     <section class="entete">
       <h1>Randonnées à venir</h1>
@@ -30,6 +32,10 @@ import { SessionService } from '../core/session.service';
     </form>
     @if (chargement()) { <p class="discret">Chargement…</p> }
     @else if (randonnees().length === 0) { <p class="vide carte">Aucune randonnée ne correspond à ces critères.</p> }
+    @if (marqueurs().length) {
+      <details class="carte" open><summary><strong>Carte des points de rencontre</strong></summary>
+        <app-carte [marqueurs]="marqueurs()" [hauteur]="300" /></details>
+    }
     <div class="grille">
       @for (r of randonnees(); track r.hikeId) {
         <a class="carte randonnee" [routerLink]="['/randonnees', r.hikeId]">
@@ -51,6 +57,12 @@ import { SessionService } from '../core/session.service';
 export class ParcourirPage {
   private api = inject(ApiService);
   private session = inject(SessionService);
+  private router = inject(Router);
+  /** Bonus : une randonnée par marqueur, au point de rencontre. */
+  readonly marqueurs = computed<Marqueur[]>(() => this.randonnees()
+    .filter(r => r.rencontreLatitude != null && r.rencontreLongitude != null)
+    .map(r => ({ latitude: r.rencontreLatitude!, longitude: r.rencontreLongitude!, titre: r.titre,
+      action: () => this.router.navigate(['/randonnees', r.hikeId]) })));
   readonly difficultes = Object.entries(DIFFICULTES);
   readonly randonnees = signal<ResumeRandonnee[]>([]);
   readonly chargement = signal(true);

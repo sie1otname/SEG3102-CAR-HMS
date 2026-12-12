@@ -91,6 +91,8 @@ class RandonneeJpa(
     var difficulte: String = "",
     var statut: String = "",
     @Column(length = 1000) var motifAnnulation: String? = null,
+    var rencontreLatitude: Double? = null,
+    var rencontreLongitude: Double? = null,
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "randonnee_historique", joinColumns = [JoinColumn(name = "randonnee_id")])
     @OrderColumn(name = "rang")

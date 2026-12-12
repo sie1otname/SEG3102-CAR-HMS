@@ -88,3 +88,6 @@ dl.infos dt { color: var(--discret); } dl.infos dd { margin: 0; }
 /* Messages */
 .message { max-width: 1180px; margin: 14px auto 0; width: calc(100% - 40px); padding: 10px 16px; border-radius: 8px; background: var(--primaire-clair); color: var(--primaire-fonce); font-weight: 600; border: 1px solid #e8c4cd; }
 .message.erreur { background: var(--rouge-clair); color: var(--rouge); border-color: #efc2bd; }
+.espace { margin-top: 14px; }
+.ligne.espace { align-items: center; gap: 12px; }
+details.carte summary { cursor: pointer; margin-bottom: 10px; }

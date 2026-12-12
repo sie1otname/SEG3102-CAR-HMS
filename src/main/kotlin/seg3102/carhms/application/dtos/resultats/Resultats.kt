@@ -70,7 +70,10 @@ data class HikeDetailsDto(
     val inscriptionsOuvertes: Boolean,
     val monInscription: MyRegistrationDto?,
     val peutGerer: Boolean,
-    val participants: List<ParticipantDto>?
+    val participants: List<ParticipantDto>?,
+    /** Bonus : point de rencontre (point de départ du sentier si l'organisateur n'en a pas choisi). */
+    val rencontreLatitude: Double?,
+    val rencontreLongitude: Double?
 )
 
 data class ManagedHikeDto(
@@ -110,5 +113,8 @@ data class TrailUsageDto(
     val nombreParticipants: Int,
     val nombreAnnulees: Int
 )
+
+/** Bonus : tracé d'un sentier publié par la CCN (lignes de points [longitude, latitude]). */
+data class TrailTraceDto(val sentierId: String, val lignes: List<List<List<Double>>>)
 
 data class TrailReportDto(val debut: LocalDate, val fin: LocalDate, val lignes: List<TrailUsageDto>)

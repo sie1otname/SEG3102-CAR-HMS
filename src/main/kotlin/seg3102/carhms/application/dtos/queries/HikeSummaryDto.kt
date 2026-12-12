@@ -12,5 +12,9 @@ data class HikeSummaryDto(
     val organisateur: String,
     val placesRestantes: Int,
     val statut: String,
-    val compatibleAvecMonNiveau: Boolean?
+    val compatibleAvecMonNiveau: Boolean?,
+    /** Bonus : sentier et point de rencontre affichés sur la carte. */
+    val sentierId: String? = null,
+    val rencontreLatitude: Double? = null,
+    val rencontreLongitude: Double? = null
 )

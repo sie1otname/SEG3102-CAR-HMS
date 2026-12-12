@@ -16,6 +16,7 @@ import seg3102.carhms.domain.inscriptions.objetsvaleurs.StatutInscription
 import seg3102.carhms.domain.randonnees.depots.RandonneeRepository
 import seg3102.carhms.domain.randonnees.entites.Randonnee
 import seg3102.carhms.domain.randonnees.objetsvaleurs.ChangementStatut
+import seg3102.carhms.domain.randonnees.objetsvaleurs.PointRencontre
 import seg3102.carhms.domain.randonnees.objetsvaleurs.StatutRandonnee
 import seg3102.carhms.domain.randonneurs.depots.CodeInvitationRepository
 import seg3102.carhms.domain.randonneurs.depots.RandonneurRepository
@@ -110,12 +111,13 @@ class DepotRandonneesJpa(private val jpa: RandonneeJpaRepository) : RandonneeRep
             id, titre, description, sentierId, organisateurId, debut, Duration.ofMinutes(dureeMinutes), dateLimite,
             capacite, Difficulte.valueOf(difficulte), StatutRandonnee.valueOf(statut),
             historique.map { ChangementStatut(StatutRandonnee.valueOf(it.statut), it.survenuLe, it.acteur) },
-            motifAnnulation
+            motifAnnulation,
+            rencontreLatitude?.let { PointRencontre(it, rencontreLongitude!!) }
         )
 
         fun Randonnee.versJpa() = RandonneeJpa(
             id, titre, description, sentierId, organisateurId, debut, duree.toMinutes(), dateLimite, capacite,
-            difficulte.name, statut.name, motifAnnulation,
+            difficulte.name, statut.name, motifAnnulation, pointRencontre?.latitude, pointRencontre?.longitude,
             historique.map { ChangementStatutJpa(it.statut.name, it.survenuLe, it.acteur) }.toMutableList()
         )
     }

@@ -15,6 +15,7 @@ import seg3102.carhms.domain.inscriptions.fabriques.InscriptionFactory
 import seg3102.carhms.domain.inscriptions.objetsvaleurs.StatutInscription
 import seg3102.carhms.domain.randonnees.entites.Randonnee
 import seg3102.carhms.domain.randonnees.fabriques.RandonneeFactory
+import seg3102.carhms.domain.randonnees.objetsvaleurs.PointRencontre
 import seg3102.carhms.domain.randonneurs.entites.Randonneur
 import seg3102.carhms.domain.randonneurs.fabriques.RandonneurFactory
 import seg3102.carhms.domain.randonneurs.objetsvaleurs.Adresse
@@ -38,9 +39,9 @@ class FabriqueRandonnees : RandonneeFactory {
     override fun creerRandonnee(
         titre: String, description: String, sentierId: String, organisateurId: String, debut: LocalDateTime,
         duree: Duration, dateLimite: LocalDateTime, capacite: Int, difficulte: Difficulte, creePar: String,
-        maintenant: LocalDateTime
+        maintenant: LocalDateTime, pointRencontre: PointRencontre?
     ) = Randonnee.creer(nouvelId("RD"), titre, description, sentierId, organisateurId, debut, duree, dateLimite,
-        capacite, difficulte, creePar, maintenant)
+        capacite, difficulte, creePar, maintenant, pointRencontre)
 }
 
 @Component
