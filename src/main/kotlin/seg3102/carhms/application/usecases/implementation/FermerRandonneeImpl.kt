@@ -1,5 +1,6 @@
 package seg3102.carhms.application.usecases.implementation
 
+import seg3102.carhms.application.usecases.MotifRefus
 import seg3102.carhms.application.dtos.queries.CloseHikeDto
 import seg3102.carhms.application.usecases.FermerRandonnee
 import seg3102.carhms.domain.commun.ExceptionDomaine
@@ -17,6 +18,7 @@ class FermerRandonneeImpl(
         randonnees.fermer(req.hikeId, LocalDateTime.now(horloge))
         true
     } catch (e: ExceptionDomaine) {
+        MotifRefus.consigner(e)
         false
     }
 }

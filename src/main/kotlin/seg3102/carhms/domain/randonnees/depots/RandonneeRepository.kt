@@ -7,4 +7,7 @@ interface RandonneeRepository {
     fun findById(id: String): Randonnee?
     fun findByStatutIn(statuts: Set<StatutRandonnee>): List<Randonnee>
     fun save(randonnee: Randonnee)
+    fun findAll(): List<Randonnee>
+    fun findBySentier(sentierId: String): List<Randonnee>
+    fun findByOrganisateur(organisateurId: String): List<Randonnee>
 }

@@ -7,6 +7,7 @@ interface RandonneurRepository {
     fun findById(id: String): Randonneur?
     fun findByCourriel(courriel: String): Randonneur?
     fun existsByCourriel(courriel: String): Boolean
+    fun findAll(): List<Randonneur>
     fun save(randonneur: Randonneur)
 }
 

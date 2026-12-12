@@ -1,5 +1,6 @@
 package seg3102.carhms.application.usecases.implementation
 
+import seg3102.carhms.application.usecases.MotifRefus
 import seg3102.carhms.application.dtos.queries.CancelHikeDto
 import seg3102.carhms.application.usecases.AnnulerRandonnee
 import seg3102.carhms.domain.authentification.facade.AuthentificationFacade
@@ -36,6 +37,7 @@ class AnnulerRandonneeImpl(
             randonnees.annuler(randonnee.id, req.motif, req.acteur, maintenant)
             randonnee to inscriptions.annulerToutes(randonnee.id, maintenant)
         } catch (e: ExceptionDomaine) {
+            MotifRefus.consigner(e)
             return false
         }
         val sentier = sentiers.trouverSentier(randonnee.sentierId)

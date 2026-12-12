@@ -1,5 +1,6 @@
 package seg3102.carhms.application.usecases.implementation
 
+import seg3102.carhms.application.usecases.MotifRefus
 import seg3102.carhms.application.dtos.queries.SignUpForHikeDto
 import seg3102.carhms.application.usecases.InscrireRandonnee
 import seg3102.carhms.domain.commun.ExceptionDomaine
@@ -33,6 +34,7 @@ class InscrireRandonneeImpl(
             if (res.randonneeComplete) randonnees.marquerComplete(randonnee.id, req.email, maintenant)
             res to randonnee
         } catch (e: ExceptionDomaine) {
+            MotifRefus.consigner(e)
             return false
         }
         val (res, randonnee) = resultat

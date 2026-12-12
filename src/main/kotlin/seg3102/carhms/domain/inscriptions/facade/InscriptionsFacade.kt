@@ -18,4 +18,8 @@ interface InscriptionsFacade {
     fun annulerToutes(randonneeId: String, maintenant: LocalDateTime): List<String>
     fun randonneursConfirmes(randonneeId: String): List<String>
     fun nombreConfirmees(randonneeId: String): Int
+    /** Requêtes du livrable 3 : inscriptions d'un randonneur, inscriptions actives d'une randonnée, rang d'attente. */
+    fun inscriptionsDuRandonneur(randonneurId: String): List<Inscription>
+    fun inscriptionsActives(randonneeId: String): List<Inscription>
+    fun positionAttente(inscription: Inscription): Int?
 }

@@ -78,6 +78,8 @@ class RandonneursFacadeImpl(
         publier(r)
     }
 
+    override fun tous() = randonneurRepository.findAll().sortedBy { it.nom }
+
     private fun charger(courriel: String) =
         randonneurRepository.findByCourriel(courriel) ?: throw ElementIntrouvable("Randonneur $courriel introuvable")
 

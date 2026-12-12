@@ -40,6 +40,7 @@ import java.time.Duration
 class DepotSentiersJpa(private val jpa: SentierJpaRepository) : SentierRepository {
     override fun findById(id: String) = jpa.findById(id).orElse(null)?.versDomaine()
     override fun findByNomContenant(nom: String) = jpa.findByNomContainingIgnoreCase(nom).map { it.versDomaine() }
+    override fun findAll() = jpa.findAll().map { it.versDomaine() }
 
     private fun SentierJpa.versDomaine() = Sentier(
         id, nom, type, surface, Difficulte.valueOf(difficulte), Saison.valueOf(saison), secteur, zone,
@@ -52,6 +53,7 @@ class DepotRandonneursJpa(private val jpa: RandonneurJpaRepository) : Randonneur
     override fun findById(id: String) = jpa.findById(id).orElse(null)?.versDomaine()
     override fun findByCourriel(courriel: String) = jpa.findByCourrielIgnoreCase(courriel)?.versDomaine()
     override fun existsByCourriel(courriel: String) = jpa.existsByCourrielIgnoreCase(courriel)
+    override fun findAll() = jpa.findAll().map { it.versDomaine() }
     override fun save(randonneur: Randonneur) { jpa.save(randonneur.versJpa()) }
 
     companion object {
@@ -98,6 +100,9 @@ class DepotUtilisateursJpa(private val jpa: UtilisateurJpaRepository) : Utilisat
 class DepotRandonneesJpa(private val jpa: RandonneeJpaRepository) : RandonneeRepository {
     override fun findById(id: String) = jpa.findById(id).orElse(null)?.versDomaine()
     override fun findByStatutIn(statuts: Set<StatutRandonnee>) = jpa.findByStatutIn(statuts.map { it.name }).map { it.versDomaine() }
+    override fun findAll() = jpa.findAll().map { it.versDomaine() }
+    override fun findBySentier(sentierId: String) = jpa.findBySentierId(sentierId).map { it.versDomaine() }
+    override fun findByOrganisateur(organisateurId: String) = jpa.findByOrganisateurId(organisateurId).map { it.versDomaine() }
     override fun save(randonnee: Randonnee) { jpa.save(randonnee.versJpa()) }
 
     companion object {
@@ -121,6 +126,7 @@ class DepotInscriptionsJpa(private val jpa: InscriptionJpaRepository) : Inscript
     override fun findById(id: String) = jpa.findById(id).orElse(null)?.versDomaine()
     override fun findByRandonnee(randonneeId: String) =
         jpa.findByRandonneeIdOrderByHorodatageAscIdAsc(randonneeId).map { it.versDomaine() }
+    override fun findByRandonneur(randonneurId: String) = jpa.findByRandonneurId(randonneurId).map { it.versDomaine() }
     override fun save(inscription: Inscription) {
         jpa.save(InscriptionJpa(inscription.id, inscription.randonneeId, inscription.randonneurId,
             inscription.horodatage, inscription.statut.name))

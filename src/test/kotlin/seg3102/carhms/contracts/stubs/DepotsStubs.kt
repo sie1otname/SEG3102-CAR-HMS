@@ -21,6 +21,7 @@ class SentierRepositoryStub : SentierRepository {
     val sentiers = linkedMapOf<String, Sentier>()
     override fun findById(id: String) = sentiers[id]
     override fun findByNomContenant(nom: String) = sentiers.values.filter { it.nom.contains(nom, ignoreCase = true) }
+    override fun findAll() = sentiers.values.toList()
 }
 
 class RandonneurRepositoryStub : RandonneurRepository {
@@ -28,6 +29,7 @@ class RandonneurRepositoryStub : RandonneurRepository {
     override fun findById(id: String) = randonneurs[id]
     override fun findByCourriel(courriel: String) = randonneurs.values.firstOrNull { it.courriel.valeur == courriel }
     override fun existsByCourriel(courriel: String) = findByCourriel(courriel) != null
+    override fun findAll() = randonneurs.values.toList()
     override fun save(randonneur: Randonneur) { randonneurs[randonneur.id] = randonneur }
 }
 
@@ -48,6 +50,9 @@ class RandonneeRepositoryStub : RandonneeRepository {
     val randonnees = linkedMapOf<String, Randonnee>()
     override fun findById(id: String) = randonnees[id]
     override fun findByStatutIn(statuts: Set<StatutRandonnee>) = randonnees.values.filter { it.statut in statuts }
+    override fun findAll() = randonnees.values.toList()
+    override fun findBySentier(sentierId: String) = randonnees.values.filter { it.sentierId == sentierId }
+    override fun findByOrganisateur(organisateurId: String) = randonnees.values.filter { it.organisateurId == organisateurId }
     override fun save(randonnee: Randonnee) { randonnees[randonnee.id] = randonnee }
 }
 
@@ -55,6 +60,7 @@ class InscriptionRepositoryStub : InscriptionRepository {
     val inscriptions = linkedMapOf<String, Inscription>()
     override fun findById(id: String) = inscriptions[id]
     override fun findByRandonnee(randonneeId: String) = inscriptions.values.filter { it.randonneeId == randonneeId }
+    override fun findByRandonneur(randonneurId: String) = inscriptions.values.filter { it.randonneurId == randonneurId }
     override fun save(inscription: Inscription) { inscriptions[inscription.id] = inscription }
 }
 

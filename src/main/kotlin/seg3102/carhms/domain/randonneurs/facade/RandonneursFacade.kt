@@ -27,4 +27,5 @@ interface RandonneursFacade {
     fun mettreAJourProfil(courriel: String, nom: String?, telephone: String?, adresse: String?, niveau: NiveauHabilete?, maintenant: LocalDateTime)
     fun changerStatutAdhesion(courriel: String, statut: StatutAdhesion, acteur: String, maintenant: LocalDateTime)
     fun certifierOrganisateur(courriel: String, certification: CertificationChef, acteur: String, maintenant: LocalDateTime)
+    fun tous(): List<Randonneur>
 }

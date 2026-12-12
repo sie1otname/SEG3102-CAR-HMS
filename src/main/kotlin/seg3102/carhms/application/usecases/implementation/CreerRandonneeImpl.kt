@@ -1,5 +1,6 @@
 package seg3102.carhms.application.usecases.implementation
 
+import seg3102.carhms.application.usecases.MotifRefus
 import seg3102.carhms.application.dtos.queries.CreateHikeDto
 import seg3102.carhms.application.usecases.CreerRandonnee
 import seg3102.carhms.domain.commun.ExceptionDomaine
@@ -27,6 +28,7 @@ class CreerRandonneeImpl(
         )
         true
     } catch (e: ExceptionDomaine) {
+        MotifRefus.consigner(e)
         false
     }
 }

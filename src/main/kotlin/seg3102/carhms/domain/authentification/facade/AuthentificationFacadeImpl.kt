@@ -26,4 +26,6 @@ class AuthentificationFacadeImpl(
 
     override fun estAdministrateur(courriel: String) =
         utilisateurRepository.findByCourriel(courriel)?.aLeRole(Role.ADMINISTRATEUR) ?: false
+
+    override fun trouverCompte(courriel: String) = utilisateurRepository.findByCourriel(courriel)
 }

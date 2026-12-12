@@ -1,5 +1,6 @@
 package seg3102.carhms.application.usecases.implementation
 
+import seg3102.carhms.application.usecases.MotifRefus
 import seg3102.carhms.application.dtos.queries.CancelSignUpDto
 import seg3102.carhms.application.usecases.AnnulerInscription
 import seg3102.carhms.domain.commun.ExceptionDomaine
@@ -36,6 +37,7 @@ class AnnulerInscriptionImpl(
             }
             res to randonnee
         } catch (e: ExceptionDomaine) {
+            MotifRefus.consigner(e)
             return false
         }
         resultat.randonneurPromuId?.let { promuId ->

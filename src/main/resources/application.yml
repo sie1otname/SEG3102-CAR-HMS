@@ -1,12 +1,30 @@
 # Configuration du CAR-HMS. Les valeurs ${...} peuvent être remplacées par des variables d'environnement
 # (docker-compose.yml). Sans variables, l'application utilise une base H2 locale en mode PostgreSQL.
+server:
+  servlet:
+    session:
+      timeout: 60m
+      cookie:
+        http-only: true
+        same-site: lax
+
 spring:
   application:
     name: car-hms
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
   datasource:
     url: ${CARHMS_DB_URL:jdbc:h2:file:./build/donnees/carhms;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE}
     username: ${CARHMS_DB_USER:carhms}
     password: ${CARHMS_DB_PASSWORD:carhms}
+  mail:
+    host: ${CARHMS_SMTP_HOTE:localhost}
+    port: ${CARHMS_SMTP_PORT:1025}
+    properties:
+      mail.smtp.connectiontimeout: 3000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
   jpa:
     hibernate:
       ddl-auto: update
@@ -22,6 +40,22 @@ carhms:
     # Réplication des données publiées par la CCN (outils/repliquer_sentiers_ccn.py)
     source: classpath:ccn/sentiers-parc-gatineau.geojson
     charger-au-demarrage: true
+
+  meteo:
+    # Open-Meteo (gratuit, sans clé). Pour démontrer l'indisponibilité : CARHMS_METEO_URL=http://meteo-invalide.local
+    url: ${CARHMS_METEO_URL:https://api.open-meteo.com}
+    delai-secondes: 5
+  courriel:
+    expediteur: ${CARHMS_COURRIEL_EXPEDITEUR:Club de randonnee Cairn <no-reply@cairn.ca>}
+  planification:
+    actif: ${CARHMS_PLANIFICATION:true}
+    # Fermer une randonnée : vérification des dates limites atteintes toutes les minutes
+    fermeture: "0 * * * * *"
+    # Envoyer un rappel : chaque jour à 8 h pour les randonnées du lendemain
+    rappels: "0 0 8 * * *"
+  demo:
+    # Comptes, codes d'invitation et randonnées de démonstration (voir README)
+    actif: ${CARHMS_DEMO:true}
 
 logging:
   level:

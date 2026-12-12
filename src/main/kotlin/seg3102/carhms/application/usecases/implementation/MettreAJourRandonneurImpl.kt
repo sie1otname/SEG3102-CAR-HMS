@@ -1,5 +1,6 @@
 package seg3102.carhms.application.usecases.implementation
 
+import seg3102.carhms.application.usecases.MotifRefus
 import seg3102.carhms.application.dtos.queries.UpdateHikerDto
 import seg3102.carhms.application.usecases.MettreAJourRandonneur
 import seg3102.carhms.domain.authentification.facade.AuthentificationFacade
@@ -45,6 +46,7 @@ class MettreAJourRandonneurImpl(
         cert?.let { randonneurs.certifierOrganisateur(req.email, it, req.acteur, maintenant) }
         true
     } catch (e: ExceptionDomaine) {
+        MotifRefus.consigner(e)
         false
     }
 }

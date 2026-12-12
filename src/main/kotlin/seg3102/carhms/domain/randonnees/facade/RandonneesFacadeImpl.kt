@@ -74,6 +74,18 @@ class RandonneesFacadeImpl(
         enregistrer(r)
     }
 
+    override fun aFermer(maintenant: LocalDateTime) =
+        randonneeRepository.findByStatutIn(setOf(StatutRandonnee.OUVERTE, StatutRandonnee.COMPLETE))
+            .filter { !maintenant.isBefore(it.dateLimite) }.map { it.id }
+
+    override fun aRappeler(aujourdhui: LocalDate) =
+        randonneeRepository.findByStatutIn(setOf(StatutRandonnee.OUVERTE, StatutRandonnee.COMPLETE, StatutRandonnee.FERMEE))
+            .filter { it.debut.toLocalDate() == aujourdhui.plusDays(1) }.map { it.id }
+
+    override fun toutes() = randonneeRepository.findAll().sortedBy { it.debut }
+    override fun parSentier(sentierId: String) = randonneeRepository.findBySentier(sentierId).sortedBy { it.debut }
+    override fun parOrganisateur(organisateurId: String) = randonneeRepository.findByOrganisateur(organisateurId).sortedBy { it.debut }
+
     private fun enregistrer(r: Randonnee) {
         randonneeRepository.save(r)
         r.retirerEvenements().forEach(emetteur::emettre)

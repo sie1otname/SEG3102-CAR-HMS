@@ -23,4 +23,10 @@ interface RandonneesFacade {
     /** Retourne la randonnée si elle a lieu le lendemain et n'est pas annulée. */
     fun obtenirPourRappel(randonneeId: String, aujourdhui: LocalDate): Randonnee
     fun rechercherOuvertes(critere: CritereRecherche, maintenant: LocalDateTime): List<Randonnee>
+    /** Requêtes du livrable 3 (planificateur, gestion et rapport). */
+    fun aFermer(maintenant: LocalDateTime): List<String>
+    fun aRappeler(aujourdhui: LocalDate): List<String>
+    fun toutes(): List<Randonnee>
+    fun parSentier(sentierId: String): List<Randonnee>
+    fun parOrganisateur(organisateurId: String): List<Randonnee>
 }

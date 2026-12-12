@@ -73,6 +73,17 @@ class InscriptionsFacadeImpl(
     override fun nombreConfirmees(randonneeId: String) =
         listeAttente.confirmees(inscriptionRepository.findByRandonnee(randonneeId)).size
 
+    override fun inscriptionsDuRandonneur(randonneurId: String) =
+        inscriptionRepository.findByRandonneur(randonneurId).sortedByDescending { it.horodatage }
+
+    override fun inscriptionsActives(randonneeId: String) =
+        inscriptionRepository.findByRandonnee(randonneeId).filter { it.estActive }
+
+    override fun positionAttente(inscription: Inscription): Int? =
+        if (inscription.statut != StatutInscription.EN_ATTENTE) null
+        else GestionnaireListeAttente().listeAttente(inscriptionRepository.findByRandonnee(inscription.randonneeId))
+            .indexOfFirst { it.id == inscription.id }.takeIf { it >= 0 }?.plus(1)
+
     private fun enregistrer(i: Inscription) {
         inscriptionRepository.save(i)
         i.retirerEvenements().forEach(emetteur::emettre)

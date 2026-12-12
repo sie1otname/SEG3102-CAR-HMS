@@ -22,4 +22,6 @@ class SentiersFacadeImpl(
 
     override fun idsParNom(nom: String): Set<String> =
         sentierRepository.findByNomContenant(nom).map { it.id }.toSet()
+
+    override fun tous() = sentierRepository.findAll().sortedBy { it.nom }
 }

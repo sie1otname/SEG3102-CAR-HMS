@@ -1,5 +1,6 @@
 package seg3102.carhms.application.usecases.implementation
 
+import seg3102.carhms.application.usecases.MotifRefus
 import seg3102.carhms.application.dtos.queries.RegisterHikerDto
 import seg3102.carhms.application.usecases.EnregistrerRandonneur
 import seg3102.carhms.domain.authentification.facade.AuthentificationFacade
@@ -32,6 +33,7 @@ class EnregistrerRandonneurImpl(
         authentification.creerCompte(req.email, req.motDePasse, Role.RANDONNEUR, maintenant)
         true
     } catch (e: ExceptionDomaine) {
+        MotifRefus.consigner(e)
         false
     }
 }

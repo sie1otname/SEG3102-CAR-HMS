@@ -1,5 +1,6 @@
 package seg3102.carhms.application.usecases.implementation
 
+import seg3102.carhms.application.usecases.MotifRefus
 import seg3102.carhms.application.dtos.queries.SendHikeReminderDto
 import seg3102.carhms.application.services.ServiceMeteo
 import seg3102.carhms.application.usecases.EnvoyerRappel
@@ -29,6 +30,7 @@ class EnvoyerRappelImpl(
         val randonnee = try {
             randonnees.obtenirPourRappel(req.hikeId, maintenant.toLocalDate())
         } catch (e: ExceptionDomaine) {
+            MotifRefus.consigner(e)
             return false
         }
         val sentier = sentiers.trouverSentier(randonnee.sentierId)

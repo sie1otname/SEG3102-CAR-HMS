@@ -27,7 +27,7 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 /** Vérifie que les adaptateurs JPA reconstituent fidèlement les agrégats du domaine (aller-retour en base H2). */
-@SpringBootTest(properties = ["spring.datasource.url=jdbc:h2:mem:persistance;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE"])
+@SpringBootTest(properties = ["spring.datasource.url=jdbc:h2:mem:persistance;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE", "carhms.demo.actif=false", "carhms.planification.actif=false"])
 @Transactional
 class PersistanceTest {
     @Autowired lateinit var sentiers: SentierRepository
