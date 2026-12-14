@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 800" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333">
+  <style>
+    .cadre{fill:#fff;stroke:#555;stroke-width:1.5}
+    .zone{fill:#f2f2f2;stroke:#888;stroke-width:1;stroke-dasharray:5 3}
+    .bloc{fill:#e4e4e4;stroke:#777}
+    .bouton{fill:#cfcfcf;stroke:#555}
+    .ligne{stroke:#aaa;stroke-width:6;stroke-linecap:round}
+    .titre{font-size:16px;font-weight:bold}
+    .note{font-size:12px;fill:#a23b20;font-style:italic}
+    .barre{fill:#8a8a8a}
+    .blanc{fill:#fff;font-weight:bold}
+  </style>
+  <text x="20" y="28" class="titre">A. Gabarit commun et vue « Parcourir les randonnées »</text>
+  <rect x="20" y="40" width="580" height="740" class="cadre"/>
+  <rect x="20" y="40" width="580" height="44" class="barre"/>
+  <text x="34" y="67" class="blanc">▲ Cairn</text>
+  <text x="120" y="67" class="blanc">Randonnées · Inscriptions · Gestion · Créer · Admin</text>
+  <rect x="482" y="52" width="106" height="22" rx="4" class="bouton"/><text x="491" y="68">Se déconnecter</text>
+  <rect x="36" y="94" width="548" height="26" rx="4" class="zone"/><text x="46" y="112">Message de confirmation ou d’erreur (bandeau)</text>
+  <text x="36" y="146" class="titre">Randonnées à venir</text>
+  <rect x="36" y="158" width="548" height="56" class="bloc"/>
+  <rect x="48" y="176" width="140" height="24" class="cadre"/><text x="54" y="192">Sentier…</text>
+  <rect x="198" y="176" width="120" height="24" class="cadre"/><text x="204" y="192">Date</text>
+  <rect x="328" y="176" width="110" height="24" class="cadre"/><text x="334" y="192">Difficulté ▾</text>
+  <rect x="450" y="176" width="120" height="24" rx="4" class="bouton"/><text x="470" y="192">Rechercher</text>
+  <rect x="36" y="226" width="548" height="190" class="zone"/>
+  <text x="200" y="300" font-size="15">Carte (bonus) :</text><text x="160" y="320">points de rencontre des randonnées</text>
+  <circle cx="120" cy="260" r="7" fill="#777"/><circle cx="300" cy="350" r="7" fill="#777"/><circle cx="470" cy="290" r="7" fill="#777"/>
+  <g>
+    <rect x="36" y="430" width="268" height="160" class="bloc"/>
+    <rect x="48" y="442" width="60" height="16" rx="8" class="bouton"/><rect x="114" y="442" width="60" height="16" rx="8" class="bouton"/>
+    <text x="48" y="482" font-weight="bold">Titre de la randonnée</text>
+    <text x="48" y="504">⛰ Sentier</text><text x="48" y="524">📅 Date et heure</text><text x="48" y="544">👤 Organisateur</text>
+    <text x="48" y="570" font-weight="bold">n places restantes · ✔ niveau</text>
+    <rect x="316" y="430" width="268" height="160" class="bloc"/>
+    <text x="330" y="482" font-weight="bold">Carte de randonnée…</text>
+    <rect x="36" y="602" width="268" height="160" class="bloc"/><rect x="316" y="602" width="268" height="160" class="bloc"/>
+  </g>
+  <text x="36" y="776" class="note">Grille de cartes (1 à 4 colonnes selon la largeur); clic sur une carte → détail</text>
+
+  <text x="640" y="28" class="titre">B. Vue « Détail d’une randonnée » (S’inscrire, Annuler)</text>
+  <rect x="640" y="40" width="580" height="740" class="cadre"/>
+  <rect x="640" y="40" width="580" height="44" class="barre"/><text x="654" y="67" class="blanc">Barre de navigation (identique)</text>
+  <text x="656" y="112">← Toutes les randonnées</text>
+  <rect x="656" y="122" width="60" height="16" rx="8" class="bouton"/><rect x="722" y="122" width="60" height="16" rx="8" class="bouton"/>
+  <text x="656" y="164" class="titre">Titre de la randonnée</text><text x="656" y="184">Organisée par …</text>
+  <rect x="656" y="198" width="330" height="130" class="bloc"/>
+  <text x="668" y="220" font-weight="bold">Informations</text>
+  <line x1="668" y1="240" x2="960" y2="240" class="ligne"/><line x1="668" y1="260" x2="930" y2="260" class="ligne"/>
+  <line x1="668" y1="280" x2="950" y2="280" class="ligne"/><line x1="668" y1="300" x2="900" y2="300" class="ligne"/>
+  <rect x="656" y="340" width="330" height="300" class="bloc"/>
+  <text x="668" y="362" font-weight="bold">Sentier (données de la CCN)</text>
+  <line x1="668" y1="382" x2="940" y2="382" class="ligne"/><line x1="668" y1="402" x2="910" y2="402" class="ligne"/>
+  <rect x="668" y="420" width="306" height="205" class="zone"/>
+  <path d="M690 600 C 730 540, 760 560, 790 500 S 870 450, 950 470" fill="none" stroke="#555" stroke-width="4"/>
+  <circle cx="860" cy="520" r="9" fill="#a23b20"/><text x="800" y="545">Point de rencontre</text>
+  <text x="700" y="445">Carte : tracé du sentier (bonus)</text>
+  <rect x="1000" y="198" width="204" height="130" class="bloc"/>
+  <text x="1012" y="220" font-weight="bold">Participation</text>
+  <text x="1012" y="244">Votre inscription : …</text>
+  <rect x="1012" y="262" width="120" height="28" rx="4" class="bouton"/><text x="1030" y="281">M’inscrire</text>
+  <text x="1012" y="314" class="note">ou « Annuler mon inscription »</text>
+  <rect x="1000" y="340" width="204" height="120" class="bloc"/>
+  <text x="1012" y="362" font-weight="bold">Annuler la randonnée</text>
+  <rect x="1012" y="374" width="180" height="40" class="cadre"/><text x="1018" y="392">Motif…</text>
+  <rect x="1012" y="422" width="150" height="26" rx="4" class="bouton"/><text x="1022" y="440">Annuler la randonnée</text>
+  <rect x="1000" y="472" width="204" height="168" class="bloc"/>
+  <text x="1012" y="494" font-weight="bold">Participants</text>
+  <line x1="1012" y1="514" x2="1190" y2="514" class="ligne"/><line x1="1012" y1="534" x2="1190" y2="534" class="ligne"/><line x1="1012" y1="554" x2="1190" y2="554" class="ligne"/>
+  <text x="1012" y="590" class="note">organisateur ou admin :</text><text x="1012" y="606" class="note">contacts d’urgence visibles</text>
+  <rect x="656" y="652" width="548" height="110" class="bloc"/>
+  <text x="668" y="674" font-weight="bold">Historique des statuts</text>
+  <line x1="668" y1="694" x2="1000" y2="694" class="ligne"/><line x1="668" y1="714" x2="960" y2="714" class="ligne"/>
+  <text x="656" y="776" class="note">Deux colonnes sur grand écran, une seule sous 860 px; actions affichées selon le rôle</text>
+</svg>
